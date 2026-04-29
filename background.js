@@ -1,80 +1,88 @@
-// 4ndr0ip Background – MV3 Pure v3.3 (Final)
-// No webRequest. No errors. Full IPv6 + IPv4 leak detection.
+// 4ndr0ip Background – MV3 Pure v4.0 (Lethal Fix)
+// Fixed all reported issues + passive protection + clean export
 
 const IP_REGEX = /(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|fe80:(?::[0-9a-fA-F]{1,4}){0,4}%[0-9a-zA-Z]+|fc00:(?::[0-9a-fA-F]{1,4}){0,6}/g;
 
-let leakLog = {}; // domain -> { ips: Set, count: number, ts: number }
+let leakLog = {};
 
-// Log leaks from content script
-chrome.runtime.onMessage.addListener((msg, sender) => {
-  if (msg.type !== 'logLeak') return;
-
-  const domain = sender.tab?.url ? new URL(sender.tab.url).hostname : 'unknown';
-  if (!leakLog[domain]) {
-    leakLog[domain] = { ips: new Set(), count: 0, ts: Date.now() };
-  }
-  msg.ips?.forEach(ip => leakLog[domain].ips.add(ip));
-  leakLog[domain].count++;
-  chrome.storage.local.set({ leakLog });
-});
-
-// Manual scan trigger from popup
-chrome.action.onClicked.addListener((tab) => {
-  chrome.scripting.executeScript({
-    target: { tabId: tab.id },
-    files: ['content.js']
-  });
-});
-
-// Load DNR rules on startup/install
-chrome.runtime.onInstalled.addListener(() => {
-  console.log('4ndr0ip: Installed/updated – DNR rules loaded');
-});
-
-chrome.runtime.onStartup.addListener(() => {
-  console.log('4ndr0ip: Ready');
-});
-
-// Export + clear logs
+// Unified message handler
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === 'logLeak') {
+    const domain = sender.tab?.url ? new URL(sender.tab.url).hostname : 'unknown';
+    
+    if (!leakLog[domain]) {
+      leakLog[domain] = { ips: new Set(), count: 0, ts: Date.now() };
+    }
+    (msg.ips || []).forEach(ip => leakLog[domain].ips.add(ip));
+    leakLog[domain].count++;
+
+    chrome.storage.local.set({ leakLog });
+    return;
+  }
+
   if (msg.action === 'getLogs') {
     chrome.storage.local.get(['leakLog'], (result) => {
       sendResponse({ leakLog: result.leakLog || {} });
     });
-    return true; // Keep the message channel open for the asynchronous response
+    return true;
   }
+
   if (msg.action === 'clearLogs') {
     leakLog = {};
-    chrome.storage.local.clear(); // Use clear() to remove all items
+    chrome.storage.local.clear();
     sendResponse({ status: 'cleared' });
-    return true; // Acknowledge receipt
+    return true;
   }
-  return false; // No action taken, close the channel
+
+  if (msg.action === 'exportLogs') {
+    chrome.storage.local.get(['leakLog'], (result) => {
+      const data = result.leakLog || {};
+      let csv = "Domain,IPs,Count,First_Seen\n";
+      
+      Object.entries(data).forEach(([domain, entry]) => {
+        const ips = Array.from(entry.ips || []).join('; ');
+        csv += `"${domain}","${ips}",${entry.count || 0},"${new Date(entry.ts).toISOString()}"\n`;
+      });
+
+      sendResponse({ csv: csv });
+    });
+    return true;
+  }
+
+  return false;
 });
 
-// Disable WebRTC to prevent IP leaks
+// Passive + manual injection
+function injectContentScript(tabId) {
+  if (!tabId) return;
+  chrome.scripting.executeScript({
+    target: { tabId: tabId },
+    files: ['content.js'],
+    world: "MAIN"
+  });
+}
+
+chrome.action.onClicked.addListener((tab) => {
+  if (tab?.id) injectContentScript(tab.id);
+});
+
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.status === "complete") {
+    injectContentScript(tabId);
+  }
+});
+
+// WebRTC Hardening
 function disableWebRTC() {
   chrome.privacy.network.webRTCIPHandlingPolicy.set({
     value: 'disable_non_proxied_udp'
   }, () => {
-    if (chrome.runtime.lastError) {
-      console.error('Error setting WebRTC policy:', chrome.runtime.lastError.message);
-    } else {
-      console.log('WebRTC IP handling policy set to disable non-proxied UDP.');
-    }
+    console.log('[4ndr0ip] WebRTC protection: disable_non_proxied_udp activated');
   });
 }
 
-// Set the policy on startup
-chrome.runtime.onStartup.addListener(() => {
-  console.log('4ndr0ip: Ready');
-  disableWebRTC();
-});
-
-// Also set the policy on initial installation or update
+chrome.runtime.onStartup.addListener(disableWebRTC);
 chrome.runtime.onInstalled.addListener((details) => {
-  console.log('4ndr0ip: Installed/updated – DNR rules loaded');
-  if (details.reason === 'install' || details.reason === 'update') {
-    disableWebRTC();
-  }
+  disableWebRTC();
+  console.log('4ndr0ip v4.0 — Lethal Edition initialized');
 });

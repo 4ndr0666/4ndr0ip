@@ -4,7 +4,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||grabify.link/*",
+      "urlFilter": "||grabify.link",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -13,7 +13,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||mymassive.yachts/*",
+      "urlFilter": "||mymassive.yachts",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -22,7 +22,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||stonks.boats/*",
+      "urlFilter": "||stonks.boats",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -31,7 +31,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||stonks.fun/*",
+      "urlFilter": "||stonks.fun",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -40,7 +40,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||toes.beauty/*",
+      "urlFilter": "||toes.beauty",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -49,7 +49,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||barefoot.pics/*",
+      "urlFilter": "||barefoot.pics",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -58,7 +58,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||shareit.pics/*",
+      "urlFilter": "||shareit.pics",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -67,7 +67,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||gamer.tattoo/*",
+      "urlFilter": "||gamer.tattoo",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -76,7 +76,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||shipment.website/*",
+      "urlFilter": "||shipment.website",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -85,7 +85,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||imagevault.cloud/*",
+      "urlFilter": "||imagevault.cloud",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -94,7 +94,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||iplogger.org/*",
+      "urlFilter": "||iplogger.org",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -103,7 +103,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||2no.co/*",
+      "urlFilter": "||2no.co",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -112,7 +112,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||yip.su/*",
+      "urlFilter": "||yip.su",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -121,7 +121,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||iplogger.co/*",
+      "urlFilter": "||iplogger.co",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -130,7 +130,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||ps3cfw.com/*",
+      "urlFilter": "||ps3cfw.com",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -139,7 +139,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||tracker.iplocation.net/*",
+      "urlFilter": "||tracker.iplocation.net",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -148,7 +148,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||xn--yutube-iq4b.com/*",
+      "urlFilter": "||ip-trap.com",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -157,7 +157,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||gyazo.nl/*",
+      "urlFilter": "||ipify.org",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -166,7 +166,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||stopify.co/*",
+      "urlFilter": "||api.ipify.org",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -175,7 +175,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||ip-trap.com/*",
+      "urlFilter": "||api64.ipify.org",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -184,7 +184,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||ipify.org/*",
+      "urlFilter": "||ip.sb",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -193,7 +193,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||api.ipify.org",
+      "urlFilter": "||ipv4.icanhazip.com",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
@@ -202,67 +202,31 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "||api64.ipify.org",
-      "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
-    }
-  },
-    {
-    "id": 24,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||ip.sb/*",
-      "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
-    }
-  },
-    {
-    "id": 25,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||ipv4.icanhazip.com/*",
-      "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
-    }
-  },
-    {
-    "id": 26,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||ipinfo.io/*",
+      "urlFilter": "||ipinfo.io",
       "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "websocket", "other"]
     }
   },
   {
     "id": 100,
-    "priority": 1,
+    "priority": 2,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "stun.l.google.com",
+      "urlFilter": "stun.",
       "resourceTypes": ["websocket", "other"]
     }
   },
   {
     "id": 101,
-    "priority": 1,
+    "priority": 2,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "stun:",
+      "urlFilter": "turn.",
       "resourceTypes": ["websocket", "other"]
     }
   },
   {
     "id": 102,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "turn:",
-      "resourceTypes": ["websocket", "other"]
-    }
-  },
-  {
-    "id": 103,
-    "priority": 1,
+    "priority": 2,
     "action": { "type": "block" },
     "condition": {
       "urlFilter": "*stun*",
@@ -270,8 +234,8 @@
     }
   },
   {
-    "id": 104,
-    "priority": 1,
+    "id": 103,
+    "priority": 2,
     "action": { "type": "block" },
     "condition": {
       "urlFilter": "*turn*",
