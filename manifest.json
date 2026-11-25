@@ -1,6 +1,6 @@
 {
   "name": "4ndr0ip",
-  "version": "3.3",
+  "version": "4.0.0",
   "manifest_version": 3,
   "description": "Dynamically blocks IP grabbers and logs WebRTC leaks.",
   "background": {
@@ -18,6 +18,22 @@
   ],
   "host_permissions": [
     "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
   ],
   "declarative_net_request": {
     "rule_resources": [{

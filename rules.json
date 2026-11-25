@@ -211,7 +211,7 @@
     "priority": 2,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "stun.",
+      "urlFilter": "||stun.",
       "resourceTypes": ["websocket", "other"]
     }
   },
@@ -220,25 +220,7 @@
     "priority": 2,
     "action": { "type": "block" },
     "condition": {
-      "urlFilter": "turn.",
-      "resourceTypes": ["websocket", "other"]
-    }
-  },
-  {
-    "id": 102,
-    "priority": 2,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "*stun*",
-      "resourceTypes": ["websocket", "other"]
-    }
-  },
-  {
-    "id": 103,
-    "priority": 2,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "*turn*",
+      "urlFilter": "||turn.",
       "resourceTypes": ["websocket", "other"]
     }
   }
